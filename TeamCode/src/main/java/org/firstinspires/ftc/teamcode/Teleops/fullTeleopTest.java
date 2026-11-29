@@ -12,6 +12,7 @@ import org.firstinspires.ftc.teamcode.Subsystems.intake;
 import org.firstinspires.ftc.teamcode.Subsystems.feeder;
 import org.firstinspires.ftc.teamcode.Subsystems.shooter;
 import org.firstinspires.ftc.teamcode.Subsystems.powerSwitch;
+import org.firstinspires.ftc.teamcode.Subsystems.turret;
 
 
 // This code will include drivetrain code, shooter code, and intermediary code
@@ -22,6 +23,7 @@ public class fullTeleopTest extends OpMode {
     intake intake = new intake(hardwareMap);
     feeder feeder = new feeder(hardwareMap);
     shooter shooter = new shooter(hardwareMap);
+    turret turret = new turret(hardwareMap);
     private Follower follower;
     double batteryVoltage;
 
@@ -57,7 +59,7 @@ public class fullTeleopTest extends OpMode {
         else if(gamepad1.b) {
             intake.outtake();
         }
-        else if(gamepad1.left_bumper){
+        else if(gamepad1.left_trigger_pressed){
             intake.flowerIntake();
         }
         else {
@@ -79,6 +81,16 @@ public class fullTeleopTest extends OpMode {
         }
         else{
             shooter.stopMotor();
+        }
+
+        if(gamepad1.left_bumper){
+            turret.spinClock();
+        }
+        else if(gamepad1.right_bumper){
+            turret.spinCounter();
+        }
+        else{
+            turret.stopMotor();
         }
     }
 }
