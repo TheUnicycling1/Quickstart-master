@@ -6,7 +6,7 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import org.firstinspires.ftc.teamcode.Subsystems.turret;
 
 @TeleOp
-public class turretTest extends OpMode {
+public class manualTurretTest extends OpMode {
 
     turret turret = new turret(hardwareMap);
 
