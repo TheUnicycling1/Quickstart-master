@@ -1,16 +1,6 @@
 package org.firstinspires.ftc.teamcode.Teleops;
 
-import com.pedropathing.follower.Follower;
-import com.pedropathing.math.Pose;
-import com.qualcomm.robotcore.eventloop.opmode.OpMode;
-import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
-
-import org.firstinspires.ftc.teamcode.pedro.Constants;
-
-import com.pedropathing.drivetrain.DrivePowers;
-import com.pedropathing.follower.ManualDrive;
-import com.qualcomm.robotcore.hardware.DcMotor;
-
+/*
 @TeleOp(name = "Turret Test")
 public class turretTest extends OpMode {
 
@@ -86,3 +76,4 @@ public class turretTest extends OpMode {
         // to keep the angle in the range of [0,360]
     }
 }
+*/
