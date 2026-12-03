@@ -8,10 +8,11 @@ import org.firstinspires.ftc.teamcode.Subsystems.feeder;
 @TeleOp
 public class feederTest extends OpMode {
 
-    feeder feeder = new feeder(hardwareMap);
+    feeder feeder;
 
     @Override
     public void init() {
+        feeder = new feeder(hardwareMap);
     }
 
     @Override

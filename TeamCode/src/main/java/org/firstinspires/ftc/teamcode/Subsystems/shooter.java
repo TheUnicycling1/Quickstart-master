@@ -1,19 +1,22 @@
 package org.firstinspires.ftc.teamcode.Subsystems;
 
+import com.pedropathing.ivy.Command;
 import com.qualcomm.robotcore.hardware.DcMotor;
+import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.Servo;
 
 public class shooter {
-    private final DcMotor ShooterMotor;
+    private final DcMotorEx ShooterMotor;
     private final Servo BlockerServo;
     private final double power = 1;
+    private final double ticksPer = 1;
 
 
     public shooter(HardwareMap hardwareMap) {
-        ShooterMotor = hardwareMap.get(DcMotor.class, "shooterMotor");
-        BlockerServo = hardwareMap.get(Servo.class, "blockerServo");
+        ShooterMotor = hardwareMap.get(DcMotorEx.class,"shooterMotor");
+        BlockerServo = hardwareMap.get(Servo.class,"blockerServo");
         ShooterMotor.setDirection(DcMotorSimple.Direction.FORWARD);
     }
 
@@ -21,13 +24,29 @@ public class shooter {
         ShooterMotor.setPower(pow);
     }
 
+    public Command stopMotorAuto() {
+        runMotor(0);
+        BlockerServo.setPosition(0);
+        return null;
+    }
+
     public void stopMotor() {
         runMotor(0);
         BlockerServo.setPosition(0);
     }
 
+    public Command outtakeAuto(){
+        runMotor(power);
+        BlockerServo.setPosition(1);
+        return null;
+    }
+
     public void outtake(){
         runMotor(power);
         BlockerServo.setPosition(1);
+    }
+
+    public double getRPM(){
+        return Math.abs((ShooterMotor.getVelocity()/ticksPer) * 60);
     }
 }

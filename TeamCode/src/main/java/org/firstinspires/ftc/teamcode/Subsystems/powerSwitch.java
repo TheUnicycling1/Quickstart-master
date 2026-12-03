@@ -11,8 +11,6 @@ public class powerSwitch {
     }
 
     public double getVoltage(){
-       double voltage = powerSwitch.getVoltage();
-       return voltage;
+        return powerSwitch.getVoltage();
     }
-
 }

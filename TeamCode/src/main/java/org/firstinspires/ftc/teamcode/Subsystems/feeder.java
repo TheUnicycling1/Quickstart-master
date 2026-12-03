@@ -1,11 +1,9 @@
 package org.firstinspires.ftc.teamcode.Subsystems;
 
-import android.util.Log;
-
+import com.pedropathing.ivy.Command;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
-import com.qualcomm.robotcore.hardware.Servo;
 
 public class feeder {
     private final DcMotor FeederMotor;
@@ -16,23 +14,38 @@ public class feeder {
 
     public feeder(HardwareMap hardwareMap) {
         FeederMotor = hardwareMap.get(DcMotor.class, "feederMotor");
-        FeederMotor.setDirection(DcMotorSimple.Direction.FORWARD);
+        FeederMotor.setDirection(DcMotorSimple.Direction.REVERSE);
     }
 
     public void runMotor(double pow) {
         FeederMotor.setPower(pow);
     }
 
-    public void stopMotor() {
+    public Command stopMotorAuto() {
         runMotor(0);
-
+        return null;
     }
 
-    public void feedForward(){
+    public void stopMotor() {
+        runMotor(0);
+    }
+
+    public Command feedForwardAuto() {
+        runMotor(power);
+        return null;
+    }
+
+    public void feedForward() {
         runMotor(power);
     }
 
-    public void feedBackward(){
+    public Command feedBackwardAuto() {
+        runMotor(-power);
+        return null;
+    }
+
+
+    public void feedBackward() {
         runMotor(-power);
     }
 }

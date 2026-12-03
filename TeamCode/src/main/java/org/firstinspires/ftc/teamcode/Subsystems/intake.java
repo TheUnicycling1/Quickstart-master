@@ -13,8 +13,8 @@ public class intake {
 
     public intake(HardwareMap hardwareMap) {
         IntakeMotor = hardwareMap.get(DcMotor.class,"intakeMotor");
-        FlowerServo = hardwareMap.get(Servo.class, "flowerServo");
-        IntakeMotor.setDirection(DcMotorSimple.Direction.REVERSE);
+        FlowerServo = hardwareMap.get(Servo.class, "flower1Servo");
+        IntakeMotor.setDirection(DcMotorSimple.Direction.FORWARD);
     }
 
     public void runMotor(double pow){
@@ -22,14 +22,14 @@ public class intake {
     }
     public void stopMotor(){
         runMotor(0);
-        FlowerServo.setPosition(0);
+        FlowerServo.setPosition(1);
     }
     public void intake(){
         runMotor(power);
     }
 
     public void flowerIntake(){
-        FlowerServo.setPosition(1);
+        FlowerServo.setPosition(0);
         runMotor(power);
     }
     public void outtake(){

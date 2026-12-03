@@ -9,10 +9,11 @@ import org.firstinspires.ftc.teamcode.Subsystems.shooter;
 @TeleOp(name = "Shooter Test")
 public class shooterTest extends OpMode {
 
-    shooter shooter = new shooter(hardwareMap);
+    shooter shooter;
 
     @Override
     public void init() {
+        shooter = new shooter(hardwareMap);
     }
 
     @Override

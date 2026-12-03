@@ -8,10 +8,11 @@ import org.firstinspires.ftc.teamcode.Subsystems.turret;
 @TeleOp
 public class manualTurretTest extends OpMode {
 
-    turret turret = new turret(hardwareMap);
+    turret turret;
 
     @Override
     public void init() {
+        turret = new turret(hardwareMap);
     }
 
     @Override

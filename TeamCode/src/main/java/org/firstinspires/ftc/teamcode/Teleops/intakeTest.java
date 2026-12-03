@@ -7,10 +7,11 @@ import org.firstinspires.ftc.teamcode.Subsystems.intake;
 
 @TeleOp(name = "Intake Test")
 public class intakeTest extends OpMode {
-    intake intake = new intake(hardwareMap);
+    intake intake;
 
     @Override
     public void init() {
+       intake  = new intake(hardwareMap);
     }
 
     @Override

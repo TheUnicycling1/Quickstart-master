@@ -19,25 +19,31 @@ import org.firstinspires.ftc.teamcode.Subsystems.turret;
 @TeleOp(name = "Full Teleop 1")
 public class fullTeleopTest extends OpMode {
 
-    powerSwitch powerSwitch = new powerSwitch();
-    intake intake = new intake(hardwareMap);
-    feeder feeder = new feeder(hardwareMap);
-    shooter shooter = new shooter(hardwareMap);
-    turret turret = new turret(hardwareMap);
+    powerSwitch powerSwitch;
+    intake intake;
+    feeder feeder;
+    shooter shooter;
+    turret turret;
     private Follower follower;
     double batteryVoltage;
 
     @Override
     public void init() {
         follower = Constants.create(hardwareMap);
+
+        powerSwitch = new powerSwitch();
+        intake = new intake(hardwareMap);
+        feeder = new feeder(hardwareMap);
+        shooter = new shooter(hardwareMap);
+        turret = new turret(hardwareMap);
     }
 
     @Override
     public void loop() {
         // Pedro Pathing's
         DrivePowers powers = ManualDrive.fieldCentric(
+                -gamepad1.left_stick_x,
                 gamepad1.left_stick_y,
-                gamepad1.left_stick_x,
                 -gamepad1.right_stick_x,
                 follower.pose().heading()
         );
@@ -46,9 +52,6 @@ public class fullTeleopTest extends OpMode {
         follower.update();
         Pose robotPose = follower.pose(); // returns a Pose object
 
-        double batteryVoltage = powerSwitch.getVoltage();
-
-        telemetry.addData("Battery Voltage", batteryVoltage);
         telemetry.addData("Robot X", robotPose.x());
         telemetry.addData("Robot Y", robotPose.y());
         telemetry.addData("Robot Heading", Math.toDegrees(robotPose.heading()));

@@ -6,11 +6,11 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 
 public class turret {
     private final DcMotor turretMotor;
-    private final double power = 1;
+    private final double power = 0.1;
 
     public turret(HardwareMap hardwareMap){
         turretMotor = hardwareMap.get(DcMotor.class, "turretMotor");
-        turretMotor.setDirection(DcMotorSimple.Direction.FORWARD);
+        turretMotor.setDirection(DcMotorSimple.Direction.REVERSE);
     }
 
     public void runMotor(double pow){
