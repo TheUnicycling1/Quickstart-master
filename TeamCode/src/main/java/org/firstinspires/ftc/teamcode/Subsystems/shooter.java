@@ -11,7 +11,7 @@ public class shooter {
     private final DcMotorEx ShooterMotor;
     private final Servo BlockerServo;
     private final double power = 1;
-    private final double ticksPer = 1;
+    private final double ticksPer = 28;
 
 
     public shooter(HardwareMap hardwareMap) {
@@ -26,7 +26,7 @@ public class shooter {
 
     public Command stopMotorAuto() {
         runMotor(0);
-        BlockerServo.setPosition(0);
+        BlockerServo.setPosition(1);
         return null;
     }
 
