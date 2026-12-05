@@ -17,6 +17,7 @@ import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.pedropathing.paths.interpolator.Interpolator;
 
+import org.firstinspires.ftc.teamcode.autoEndPose;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 @Autonomous(name = "Red Park", group = "Autonomous")
@@ -63,6 +64,7 @@ public class redParkAuto extends LinearOpMode {
             }
 
             telemetry.update();
+            autoEndPose.autonomousEndPose = follower.pose();
         }
     }
 

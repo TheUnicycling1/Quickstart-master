@@ -2,6 +2,7 @@ package org.firstinspires.ftc.teamcode.Teleops;
 
 import com.bylazar.configurables.annotations.Configurable;
 import com.bylazar.telemetry.PanelsTelemetry;
+import com.pedropathing.api.PoseFactory;
 import com.pedropathing.drivetrain.DrivePowers;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.follower.ManualDrive;
@@ -9,6 +10,7 @@ import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.pedropathing.math.Pose;
 
+import org.firstinspires.ftc.teamcode.autoEndPose;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 import org.firstinspires.ftc.teamcode.Subsystems.intake;
 import org.firstinspires.ftc.teamcode.Subsystems.feeder;
@@ -23,14 +25,16 @@ public class fullTeleopTest extends OpMode {
 
     PIDController outtakePID;
     static double shootkp = 0.1;
-    static double disShootRpm = 1600;
+    static double disShootRpm = 1550;
     powerSwitch powerSwitch;
     intake intake;
     feeder feeder;
     shooter shooter;
     turret turret;
     private Follower follower;
+    private final PoseFactory poseFactory = PoseFactory.degrees();
     double batteryVoltage;
+    Pose cornerPose = poseFactory.of(8,8,90);
 
     @Override
     public void init() {
@@ -43,14 +47,19 @@ public class fullTeleopTest extends OpMode {
         shooter = new shooter(hardwareMap);
         turret = new turret(hardwareMap);
     }
+    @Override
+    public void start(){
+        follower.setPose(autoEndPose.autonomousEndPose);
+        follower.update();
+    }
 
     @Override
     public void loop() {
         // Pedro Pathing's
         DrivePowers powers = ManualDrive.fieldCentric(
                 -gamepad1.left_stick_y,
-                -gamepad1.left_stick_x,
-                -gamepad1.right_stick_x,
+                gamepad1.left_stick_x,
+                gamepad1.right_stick_x,
                 follower.pose().heading()
         );
 
@@ -62,6 +71,10 @@ public class fullTeleopTest extends OpMode {
         telemetry.addData("Robot X", robotPose.x());
         telemetry.addData("Robot Y", robotPose.y());
         telemetry.addData("Robot Heading", Math.toDegrees(robotPose.heading()));
+
+        if(gamepad1.guide){
+            robotPose = cornerPose;
+        }
 
         if(gamepad1.a){
             intake.flowerIntake();
@@ -87,6 +100,7 @@ public class fullTeleopTest extends OpMode {
 
         if(gamepad1.right_trigger_pressed){
             shooter.runMotor(outtakePID.calculate(disShootRpm, shooter.getRPM()));
+            shooter.openBlocker();
         }
         else{
             shooter.stopMotor();

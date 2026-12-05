@@ -31,7 +31,14 @@ public class shooterTest extends OpMode {
         if(gamepad1.right_trigger_pressed){
             shooter.runMotor(outtakePID.calculate(disShootRpm, shooter.getRPM()));
         }
-        else {
+        else if(gamepad1.dpad_up){
+            shooter.openBlocker();
+        }
+        else if(gamepad1.dpad_down){
+            shooter.closeBlocker();
+        }
+        else
+        {
             shooter.stopMotor();
         }
         shooterSpeed = shooter.getRPM();

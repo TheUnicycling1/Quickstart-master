@@ -17,6 +17,7 @@ import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
 import org.firstinspires.ftc.teamcode.pedro.Constants;
+import org.firstinspires.ftc.teamcode.autoEndPose;
 
 @Autonomous(name = "Blue Park", group = "Autonomous")
 public class blueParkAuto extends LinearOpMode {
@@ -24,6 +25,8 @@ public class blueParkAuto extends LinearOpMode {
     private Follower follower;
 
     private final PoseFactory poseFactory = PoseFactory.degrees();
+
+
 
     private final Pose start = poseFactory.of(79.1435, 8.203, 90);
     private final Pose path1 = poseFactory.of(134.0165, 24.241, 180);
@@ -38,6 +41,7 @@ public class blueParkAuto extends LinearOpMode {
 
     @Override
     public void runOpMode() {
+
         Scheduler.reset();
         follower = Constants.create(hardwareMap);
         follower.setPose(start);
@@ -59,7 +63,10 @@ public class blueParkAuto extends LinearOpMode {
                 telemetry.addData("Path number", follower.pathIndex());
             }
 
+
             telemetry.update();
+            autoEndPose.autonomousEndPose = follower.pose();
+
         }
     }
 

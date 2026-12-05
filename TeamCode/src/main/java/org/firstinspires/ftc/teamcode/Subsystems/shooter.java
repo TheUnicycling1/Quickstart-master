@@ -46,6 +46,14 @@ public class shooter {
         BlockerServo.setPosition(1);
     }
 
+    public void openBlocker(){
+        BlockerServo.setPosition(1);
+    }
+
+    public void closeBlocker(){
+        BlockerServo.setPosition(0);
+    }
+
     public double getRPM(){
         return Math.abs((ShooterMotor.getVelocity()/ticksPer) * 60);
     }
