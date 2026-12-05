@@ -18,6 +18,7 @@ import org.firstinspires.ftc.teamcode.Subsystems.shooter;
 import org.firstinspires.ftc.teamcode.Subsystems.powerSwitch;
 import org.firstinspires.ftc.teamcode.Subsystems.turret;
 import org.firstinspires.ftc.teamcode.Util.PIDController;
+import org.firstinspires.ftc.teamcode.autoEndPose;
 
 // This code will include drivetrain code, shooter code, and intermediary code
 @Configurable @TeleOp(name = "Full Teleop 1")
@@ -26,6 +27,8 @@ public class fullTeleopTest extends OpMode {
     PIDController outtakePID;
     static double shootkp = 0.1;
     static double disShootRpm = 1550;
+    static double startPose;
+
     powerSwitch powerSwitch;
     intake intake;
     feeder feeder;
@@ -39,7 +42,6 @@ public class fullTeleopTest extends OpMode {
     @Override
     public void init() {
         follower = Constants.create(hardwareMap);
-
         outtakePID = new PIDController(shootkp);
         powerSwitch = new powerSwitch();
         intake = new intake(hardwareMap);
@@ -47,8 +49,9 @@ public class fullTeleopTest extends OpMode {
         shooter = new shooter(hardwareMap);
         turret = new turret(hardwareMap);
     }
+
     @Override
-    public void start(){
+    public void start() {
         follower.setPose(autoEndPose.autonomousEndPose);
         follower.update();
     }

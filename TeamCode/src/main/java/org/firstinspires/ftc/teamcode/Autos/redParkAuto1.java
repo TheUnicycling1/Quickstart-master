@@ -16,21 +16,19 @@ import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
-import org.firstinspires.ftc.teamcode.pedro.Constants;
 import org.firstinspires.ftc.teamcode.autoEndPose;
+import org.firstinspires.ftc.teamcode.pedro.Constants;
 
-@Autonomous(name = "Blue Park", group = "Autonomous")
-public class blueParkAuto extends LinearOpMode {
+@Autonomous(name = "Red Park 1", group = "Autonomous")
+public class redParkAuto1 extends LinearOpMode {
 
     private Follower follower;
 
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
-
-
-    private final Pose start = poseFactory.of(79.1435, 8.203, 90);
-    private final Pose path1 = poseFactory.of(134.0165, 24.241, 180);
-    private final Pose path1Control1 = poseFactory.of(75.5646, 38.0044, 0);
+    private final Pose start = poseFactory.of(62, 134, 270);
+    private final Pose path1 = poseFactory.of(15, 120, 0);
+    private final Pose path1Control1 = poseFactory.of(62.5823, 101.9129, 0);
 
     // Autonomous routine
     public Command autoRoutine() {
@@ -41,7 +39,6 @@ public class blueParkAuto extends LinearOpMode {
 
     @Override
     public void runOpMode() {
-
         Scheduler.reset();
         follower = Constants.create(hardwareMap);
         follower.setPose(start);
@@ -63,10 +60,8 @@ public class blueParkAuto extends LinearOpMode {
                 telemetry.addData("Path number", follower.pathIndex());
             }
 
-
             telemetry.update();
             autoEndPose.autonomousEndPose = follower.pose();
-
         }
     }
 
