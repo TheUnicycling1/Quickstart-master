@@ -1,6 +1,5 @@
 package org.firstinspires.ftc.teamcode.Autos;
 
-import static com.pedropathing.api.Paths.*;
 import com.pedropathing.api.Paths;
 
 import com.pedropathing.api.PoseFactory;
@@ -10,14 +9,13 @@ import com.pedropathing.paths.Path;
 import com.pedropathing.ivy.Command;
 import com.pedropathing.ivy.Scheduler;
 import static com.pedropathing.ivy.Scheduler.schedule;
-import static com.pedropathing.ivy.commands.Commands.*;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.pedropathing.paths.interpolator.Interpolator;
 
-import org.firstinspires.ftc.teamcode.autoEndPose;
+import org.firstinspires.ftc.teamcode.AutoEndPose;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 @Autonomous(name = "Red Park 2", group = "Autonomous")
@@ -66,7 +64,7 @@ public class redParkAuto2 extends LinearOpMode {
             }
 
             telemetry.update();
-            autoEndPose.autonomousEndPose = follower.pose();
+            AutoEndPose.autonomousEndPose = follower.pose();
         }
     }
 

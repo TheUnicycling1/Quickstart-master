@@ -1,6 +1,5 @@
 package org.firstinspires.ftc.teamcode.Autos;
 
-import static com.pedropathing.api.Paths.*;
 import com.pedropathing.api.Paths;
 
 import com.pedropathing.api.PoseFactory;
@@ -10,14 +9,13 @@ import com.pedropathing.paths.Path;
 import com.pedropathing.ivy.Command;
 import com.pedropathing.ivy.Scheduler;
 import static com.pedropathing.ivy.Scheduler.schedule;
-import static com.pedropathing.ivy.commands.Commands.*;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
 import org.firstinspires.ftc.teamcode.pedro.Constants;
-import org.firstinspires.ftc.teamcode.autoEndPose;
+import org.firstinspires.ftc.teamcode.AutoEndPose;
 
 @Autonomous(name = "Blue Park 1", group = "Autonomous")
 public class blueParkAuto1 extends LinearOpMode {
@@ -41,7 +39,6 @@ public class blueParkAuto1 extends LinearOpMode {
 
     @Override
     public void runOpMode() {
-
         Scheduler.reset();
         follower = Constants.create(hardwareMap);
         follower.setPose(start);
@@ -54,20 +51,33 @@ public class blueParkAuto1 extends LinearOpMode {
             follower.update();
             Scheduler.execute();
 
-            telemetry.addData("x", follower.pose().x());
-            telemetry.addData("y", follower.pose().y());
-            telemetry.addData("heading", follower.pose().heading());
+            Pose curPose = follower.pose();
+
+            telemetry.addData("x", curPose.x());
+            telemetry.addData("y", curPose.y());
+            telemetry.addData("heading", curPose.heading());
 
             if (follower.currentPath() != null) {
                 telemetry.addData("Current path distance remaining", follower.distanceToEndpoint());
                 telemetry.addData("Path number", follower.pathIndex());
             }
 
+            AutoEndPose.autonomousEndPose = follower.pose();
 
+            telemetry.addData("xEnd", AutoEndPose.autonomousEndPose.x());
+            telemetry.addData("yEnd", AutoEndPose.autonomousEndPose.y());
+            telemetry.addData("headingEnd", AutoEndPose.autonomousEndPose.heading());
 
-            autoEndPose.autonomousEndPose = follower.pose();
             telemetry.update();
         }
+
+//        AutoEndPose.autonomousEndPose = follower.pose();
+//
+//        telemetry.addData("xEnd", AutoEndPose.autonomousEndPose.x());
+//        telemetry.addData("yEnd", AutoEndPose.autonomousEndPose.y());
+//        telemetry.addData("headingEnd", AutoEndPose.autonomousEndPose.heading());
+
+        telemetry.update();
     }
 
     public Path path1() {

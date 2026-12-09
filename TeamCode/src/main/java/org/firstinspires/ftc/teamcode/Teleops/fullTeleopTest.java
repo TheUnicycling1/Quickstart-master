@@ -1,7 +1,6 @@
 package org.firstinspires.ftc.teamcode.Teleops;
 
 import com.bylazar.configurables.annotations.Configurable;
-import com.bylazar.telemetry.PanelsTelemetry;
 import com.pedropathing.api.PoseFactory;
 import com.pedropathing.drivetrain.DrivePowers;
 import com.pedropathing.follower.Follower;
@@ -10,7 +9,7 @@ import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.pedropathing.math.Pose;
 
-import org.firstinspires.ftc.teamcode.autoEndPose;
+import org.firstinspires.ftc.teamcode.AutoEndPose;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 import org.firstinspires.ftc.teamcode.Subsystems.intake;
 import org.firstinspires.ftc.teamcode.Subsystems.feeder;
@@ -18,7 +17,6 @@ import org.firstinspires.ftc.teamcode.Subsystems.shooter;
 import org.firstinspires.ftc.teamcode.Subsystems.powerSwitch;
 import org.firstinspires.ftc.teamcode.Subsystems.turret;
 import org.firstinspires.ftc.teamcode.Util.PIDController;
-import org.firstinspires.ftc.teamcode.autoEndPose;
 
 // This code will include drivetrain code, shooter code, and intermediary code
 @Configurable @TeleOp(name = "Full Teleop 1")
@@ -48,21 +46,23 @@ public class fullTeleopTest extends OpMode {
         feeder = new feeder(hardwareMap);
         shooter = new shooter(hardwareMap);
         turret = new turret(hardwareMap);
+        follower.setPose(AutoEndPose.autonomousEndPose);
+        follower.update();
     }
 
     @Override
     public void start() {
-        follower.setPose(autoEndPose.autonomousEndPose);
-        follower.update();
+//        follower.setPose(AutoEndPose.autonomousEndPose);
+//        follower.update();
     }
 
     @Override
     public void loop() {
         // Pedro Pathing's
         DrivePowers powers = ManualDrive.fieldCentric(
-                -gamepad1.left_stick_y,
+                gamepad1.left_stick_y,
                 gamepad1.left_stick_x,
-                gamepad1.right_stick_x,
+                -gamepad1.right_stick_x,
                 follower.pose().heading()
         );
 
