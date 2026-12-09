@@ -13,12 +13,13 @@ import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
+import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 
 import org.firstinspires.ftc.teamcode.AutoEndPose;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 @Autonomous(name = "Red Park 1", group = "Autonomous")
-public class redParkAuto1 extends LinearOpMode {
+public class redParkAuto1 extends OpMode {
 
     private Follower follower;
 
@@ -36,31 +37,22 @@ public class redParkAuto1 extends LinearOpMode {
     }
 
     @Override
-    public void runOpMode() {
+    public void init() {
         Scheduler.reset();
+
         follower = Constants.create(hardwareMap);
         follower.setPose(start);
         follower.update();
+    }
 
-        waitForStart();
+    @Override
+    public void stop() {
+        AutoEndPose.autonomousEndPose = follower.pose();
+    }
+
+    @Override
+    public void loop() {
         schedule(autoRoutine());
-
-        while (opModeIsActive()) {
-            follower.update();
-            Scheduler.execute();
-
-            telemetry.addData("x", follower.pose().x());
-            telemetry.addData("y", follower.pose().y());
-            telemetry.addData("heading", follower.pose().heading());
-
-            if (follower.currentPath() != null) {
-                telemetry.addData("Current path distance remaining", follower.distanceToEndpoint());
-                telemetry.addData("Path number", follower.pathIndex());
-            }
-
-            telemetry.update();
-            AutoEndPose.autonomousEndPose = follower.pose();
-        }
     }
 
     public Path path1() {

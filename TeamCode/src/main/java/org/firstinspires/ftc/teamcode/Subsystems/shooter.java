@@ -32,7 +32,7 @@ public class shooter {
 
     public void stopMotor() {
         runMotor(0);
-        BlockerServo.setPosition(0);
+        BlockerServo.setPosition(0.5);
     }
 
     public Command outtakeAuto(){
@@ -51,7 +51,7 @@ public class shooter {
     }
 
     public void closeBlocker(){
-        BlockerServo.setPosition(0);
+        BlockerServo.setPosition(0.25);
     }
 
     public double getRPM(){
