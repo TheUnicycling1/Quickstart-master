@@ -7,7 +7,12 @@ import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.Servo;
 
+import org.firstinspires.ftc.teamcode.Util.PIDController;
+
 public class shooter {
+    public final double shootkp = 0.1;
+    public final double disShootRpm = 1550;
+    private final PIDController outtakePID = new PIDController(shootkp);
     private final DcMotorEx ShooterMotor;
     private final Servo BlockerServo;
     private final double power = 1;
@@ -26,7 +31,7 @@ public class shooter {
 
     public Command stopMotorAuto() {
         runMotor(0);
-        BlockerServo.setPosition(1);
+        BlockerServo.setPosition(0.5);
         return null;
     }
 
@@ -35,15 +40,16 @@ public class shooter {
         BlockerServo.setPosition(0.5);
     }
 
-    public Command outtakeAuto(){
-        runMotor(power);
-        BlockerServo.setPosition(1);
-        return null;
-    }
+    public Command outtakeAuto = Command.build()
+                    .setExecute(() -> {
+        runMotor(outtakePID.calculate(disShootRpm, getRPM()));
+        openBlocker();
+                    })
+            .setDone(() -> disShootRpm - getRPM() > 10);
 
     public void outtake(){
-        runMotor(power);
-        BlockerServo.setPosition(1);
+        runMotor(outtakePID.calculate(disShootRpm, getRPM()));
+        openBlocker();
     }
 
     public void openBlocker(){
@@ -51,7 +57,7 @@ public class shooter {
     }
 
     public void closeBlocker(){
-        BlockerServo.setPosition(0.25);
+        BlockerServo.setPosition(0.5);
     }
 
     public double getRPM(){

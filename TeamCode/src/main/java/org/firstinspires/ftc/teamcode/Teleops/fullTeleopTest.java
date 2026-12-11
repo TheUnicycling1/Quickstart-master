@@ -102,8 +102,7 @@ public class fullTeleopTest extends OpMode {
         }
 
         if(gamepad1.right_trigger_pressed){
-            shooter.runMotor(outtakePID.calculate(disShootRpm, shooter.getRPM()));
-            shooter.openBlocker();
+            shooter.outtake();
         }
         else{
             shooter.stopMotor();
